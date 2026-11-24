@@ -1,0 +1,95 @@
+---
+title: "Wskaźniki przełomowości w kilku bazach"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Wskaźniki przełomowości w kilku bazach}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
+                      fig.height = 4.5)
+```
+
+Poradnik prowadzi przez pełną ścieżkę analizy na danych syntetycznych: od
+tabel krawędzi i publikacji, przez indeks globalny i składowe liczone po
+źródłach, po porównanie baz o różnym pokryciu i wpływ konwencji okna
+cytowań.
+
+```{r}
+library(PrzelomoweR)
+```
+
+## Dane o znanej strukturze
+
+Funkcja `generuj_bazy()` tworzy sieć cytowań dla celów, ich źródeł i prac
+późniejszych oraz trzy bazy o ograniczonym pokryciu. Tabela `prawda`
+zawiera liczności i miary pełnej sieci policzone wprost z konstrukcji.
+
+```{r}
+dane <- generuj_bazy(liczba_celow = 12, liczba_przyszlych = 150)
+table(dane$krawedzie$baza)
+head(dane$prawda)
+```
+
+## Sieć cytowań
+
+Funkcja `przygotuj_cytowania()` łączy tabele z kilku baz, usuwa powtórzone
+krawędzie i buduje indeks zbiorów.
+
+```{r}
+siec <- przygotuj_cytowania(dane$krawedzie, dane$publikacje,
+                            dane$dopasowanie)
+siec
+```
+
+## Indeks globalny i składowe
+
+Funkcja `oblicz_skladowe()` zwraca indeks globalny, liczności dla każdego
+źródła oraz miary $D$ i $C$. Wynik dla pełnej sieci odtwarza prawdę
+konstrukcyjną.
+
+```{r}
+wynik <- oblicz_skladowe(siec, dane$cele, okno = 5)
+pelna <- wynik$skladowe[wynik$skladowe$baza == "pelna", ]
+prawda <- dane$prawda[dane$prawda$poczatek_okna == "rok_po_publikacji", ]
+all.equal(pelna$D, prawda$D)
+head(wynik$po_zrodlach)
+```
+
+Punkty poza przekątną pokazują, że różnica $D - C$ i indeks $DI$ mierzą
+co innego.
+
+```{r}
+plot(wynik)
+```
+
+## Porównanie baz
+
+Funkcja `porownaj_bazy()` ogranicza porównanie do celów poprawnie
+policzonych we wszystkich bazach i podaje różnice względem pełnej sieci.
+
+```{r}
+wynik <- porownaj_bazy(wynik)
+summary(wynik)
+wynik$porownanie_baz$wylaczone
+plot(wynik, typ = "bazy")
+```
+
+## Konwencja początku okna
+
+Konwencja `"bez_ograniczenia"` obejmuje także prace z roku publikacji
+i wcześniejsze, które cytują wyłącznie źródła. Zmienia to przede wszystkim
+liczność $N_k$.
+
+```{r}
+brief <- oblicz_di(siec, dane$cele, bazy = "pelna")
+autorzy <- oblicz_di(siec, dane$cele, bazy = "pelna",
+                     poczatek_okna = "bez_ograniczenia")
+data.frame(cel = brief$globalne$cel,
+           Nk_rok_po = brief$globalne$Nk,
+           Nk_bez_ograniczenia = autorzy$globalne$Nk,
+           DI_rok_po = round(brief$globalne$DI, 3),
+           DI_bez_ograniczenia = round(autorzy$globalne$DI, 3))
+```
