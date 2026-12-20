@@ -1,0 +1,87 @@
+url: https://samisamisamisami333.github.io/PrzelomoweR/
+
+lang: pl
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2E5E9E"
+    base_font: {google: "Source Sans 3"}
+    code_font: {google: "JetBrains Mono"}
+
+home:
+  title: Porównawcze liczenie wskaźników przełomowości
+  description: >
+    Pakiet języka R do liczenia indeksu przełomowości oraz miar
+    destabilizacji i konsolidacji w kilku bazach cytowań, z wynikami
+    cząstkowymi dla każdego źródła i diagnostyką kompletności danych.
+
+navbar:
+  structure:
+    left:  [algorytm, poradnik, reference, news]
+    right: [aplikacja, oserwisie, github]
+  components:
+    reference:
+      text: Dokumentacja funkcji
+      href: reference/index.html
+    news:
+      text: Zmiany
+      href: news/index.html
+    algorytm:
+      text: Algorytm
+      href: articles/algorytm.html
+    poradnik:
+      text: Poradnik
+      href: articles/poradnik.html
+    aplikacja:
+      text: Aplikacja
+      href: app/index.html
+    oserwisie:
+      text: O serwisie
+      href: articles/o-serwisie.html
+
+articles:
+  - title: Metoda
+    navbar: ~
+    contents:
+      - articles/algorytm
+  - title: Użycie
+    contents:
+      - poradnik
+  - title: Informacje
+    contents:
+      - articles/o-serwisie
+
+reference:
+  - title: Sieć cytowań
+    desc: Tabele krawędzi i publikacji z kilku baz, dopasowanie celów.
+    contents:
+      - przygotuj_cytowania
+      - print.siec_cytowan
+  - title: Wskaźniki
+    desc: Indeks globalny oraz destabilizacja i konsolidacja liczone po źródłach.
+    contents:
+      - oblicz_di
+      - oblicz_skladowe
+      - metody_przelomowosc
+  - title: Porównanie baz
+    desc: Zestawienie celów wspólnych dla baz o różnym pokryciu.
+    contents:
+      - porownaj_bazy
+  - title: Dane
+    desc: Procedura generowania sieci o znanej strukturze i zbiór przykładowy.
+    contents:
+      - generuj_bazy
+      - bazy_przyklad
+  - title: Pakiet
+    contents:
+      - PrzelomoweR-package
+
+footer:
+  structure:
+    left: nota
+    right: built_with
+  components:
+    nota: >
+      Serwis stanowi integralną część pracy licencjackiej na kierunku
+      elektroniczne przetwarzanie informacji, Instytut Studiów Informacyjnych UJ.

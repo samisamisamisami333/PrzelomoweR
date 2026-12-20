@@ -1,0 +1,10 @@
+citHeader("Aby zacytowac pakiet PrzelomoweR, uzyj ponizszego opisu.")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "PrzelomoweR: Porownawcze Liczenie Wskaznikow Przelomowosci w Bazach Cytowan",
+  author   = person("Samuel", "\u0141ozi\u0144ski"),
+  year     = "2027",
+  note     = paste("Pakiet R w wersji", meta$Version),
+  url      = "https://github.com/samisamisamisami333/PrzelomoweR"
+)
